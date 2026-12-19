@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --burgundy-deep: #350810;
+  --crimson-dark: #570B19;
+  --wine-red: #72172A;
+  --gold-antique: #C9A45C;
+  --gold-champagne: #E8D6A3;
+  --velvet-black: #140609;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+}
+
+html {
+  background-color: var(--velvet-black);
+  color: var(--gold-champagne);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--velvet-black);
+  color: var(--gold-champagne);
+  overflow-x: clip;
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Velvet radial surface atmosphere */
+.bg-velvet {
+  background-color: var(--velvet-black);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(114, 23, 42, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(53, 8, 16, 0.65) 0%, transparent 70%);
+}
+
+.bg-velvet-deep {
+  background-color: #1c050a;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% 45%, rgba(87, 11, 25, 0.45) 0%, rgba(20, 6, 9, 0.92) 78%);
+}
+
+/* Subtle gold hairline sheen */
+.gold-hairline {
+  border-color: rgba(201, 164, 92, 0.28);
+}
+
+.gold-rule {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 164, 92, 0.55) 28%,
+    rgba(232, 214, 163, 0.85) 50%,
+    rgba(201, 164, 92, 0.55) 72%,
+    transparent 100%
+  );
+}
+
+/* Ornate corner flourish accents using double hairline */
+.ornate-frame {
+  position: relative;
+  border: 1px solid rgba(201, 164, 92, 0.42);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    0 0 0 6px rgba(20, 6, 9, 0.85),
+    0 0 0 7px rgba(201, 164, 92, 0.2);
+}
+
+/* Text legibility helpers */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E8D6A3 0%, #C9A45C 52%, #F0E1B6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Compositor-only falling rose petals */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(var(--petal-drift, 60px), 112vh, 0) rotate(320deg) rotateY(180deg);
+    opacity: 0;
+  }
+}
+
+/* Compositor-only drifting gold dust motes */
+@keyframes moteDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(var(--mote-x, 12px), var(--mote-y, -28px), 0) scale(1.15);
+    opacity: 0.8;
+  }
+}
+
+@keyframes gentleBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+.animate-petal {
+  animation: petalFall var(--petal-duration, 14s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mote {
+  animation: moteDrift var(--mote-duration, 7s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gentle-bounce {
+  animation: gentleBounce 2.2s ease-in-out infinite;
+}
+
+/* Countdown tick reveal */
+@keyframes digitReveal {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-digit {
+  animation: digitReveal 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mandalaSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mandalaReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes tasselSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+    transform-origin: top center;
+  }
+  50% {
+    transform: rotate(2.5deg);
+    transform-origin: top center;
+  }
+}
+
+.animate-mandala-slow {
+  animation: mandalaSlow 85s linear infinite;
+  will-change: transform;
+}
+
+.animate-mandala-reverse {
+  animation: mandalaReverse 110s linear infinite;
+  will-change: transform;
+}
+
+.animate-tassel-sway {
+  animation: tasselSway 3.4s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--gold-champagne);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-petal,
+  .animate-mote,
+  .animate-gentle-bounce,
+  .animate-digit,
+  .animate-mandala-slow,
+  .animate-mandala-reverse,
+  .animate-tassel-sway {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

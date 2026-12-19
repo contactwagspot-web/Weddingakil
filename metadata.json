@@ -1,0 +1,6 @@
+{
+  "name": "Akhil & Riya — Royal Wedding Invitation",
+  "description": "A cinematic luxury burgundy and antique gold digital wedding invitation featuring a scroll-driven WebP opening card sequence, couple portrait reveal, venue showcase, events schedule, gallery, live countdown, and WhatsApp RSVP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
